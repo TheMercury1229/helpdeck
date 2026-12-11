@@ -22,7 +22,14 @@ export function RegisterForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
-  const { form, onSubmit, onGoogleContinue } = useRegisterForm();
+  const {
+    form,
+    isPending,
+    isSubmitting,
+    isGoogleLoading,
+    onSubmit,
+    onGoogleContinue,
+  } = useRegisterForm();
 
   return (
     <form
@@ -53,6 +60,7 @@ export function RegisterForm({
                 type="text"
                 placeholder="Jane Doe"
                 autoComplete="name"
+                disabled={isPending}
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -72,6 +80,7 @@ export function RegisterForm({
                 type="email"
                 placeholder="m@example.com"
                 autoComplete="email"
+                disabled={isPending}
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -89,6 +98,7 @@ export function RegisterForm({
                 {...field}
                 id={field.name}
                 autoComplete="new-password"
+                disabled={isPending}
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -106,6 +116,7 @@ export function RegisterForm({
                 {...field}
                 id={field.name}
                 autoComplete="new-password"
+                disabled={isPending}
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -113,16 +124,22 @@ export function RegisterForm({
           )}
         />
 
+        {form.formState.errors.root && (
+          <FieldError errors={[form.formState.errors.root]} />
+        )}
+
         <Field>
-          <Button type="submit" className="w-full">
-            Sign up
+          <Button type="submit" className="w-full" disabled={isPending}>
+            {isSubmitting ? "Creating account..." : "Sign up"}
           </Button>
         </Field>
 
         <FieldSeparator>Or continue with</FieldSeparator>
 
         <Field>
-          <GoogleAuthButton onClick={onGoogleContinue} />
+          <GoogleAuthButton onClick={onGoogleContinue} disabled={isPending}>
+            {isGoogleLoading ? "Redirecting..." : "Continue with Google"}
+          </GoogleAuthButton>
           <FieldDescription className="text-center">
             Already have an account?{" "}
             <Link href="/login" className="underline underline-offset-4">

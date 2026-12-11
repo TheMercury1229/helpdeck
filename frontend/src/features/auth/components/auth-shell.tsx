@@ -13,7 +13,7 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           </Link>
         </div>
         <div className="flex flex-1 items-center justify-center py-8">
-          <div className="w-full max-w-sm">{children}</div>
+          <div className="w-full max-w-md">{children}</div>
         </div>
       </div>
       <div className="relative hidden lg:block">
@@ -21,7 +21,8 @@ export function AuthShell({ children }: { children: React.ReactNode }) {
           src="/login-pattern.jpg"
           alt="HelpDeck brand pattern"
           fill
-          priority
+          sizes="(min-width: 1024px) 40vw, 0vw"
+          preload
           className="object-cover"
         />
       </div>

@@ -196,6 +196,13 @@
       "source": "emilkowalski/skills",
       "sourceType": "github"
     },
+    "shadcn": {
+      "commit": "c666d3cf934de461faf5ebfb24717cf06ab3bbd5",
+      "computedHash": "837ecde5b9364a0fd9b8c422c00476e7b3e962d94d6380d6a203d5b6913463ed",
+      "skillPath": "skills/shadcn/SKILL.md",
+      "source": "shadcn-ui/ui",
+      "sourceType": "github"
+    },
     "state-machine": {
       "commit": "185cb53a3035d48212cb9b553770400c89e249f3",
       "computedHash": "36cc762e0b394918deb6785ece94a416996194f1c51df785ccea978fd6321625",

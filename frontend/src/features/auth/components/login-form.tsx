@@ -22,7 +22,14 @@ export function LoginForm({
   className,
   ...props
 }: React.ComponentProps<"form">) {
-  const { form, onSubmit, onGoogleContinue } = useLoginForm();
+  const {
+    form,
+    isPending,
+    isSubmitting,
+    isGoogleLoading,
+    onSubmit,
+    onGoogleContinue,
+  } = useLoginForm();
 
   return (
     <form
@@ -53,6 +60,7 @@ export function LoginForm({
                 type="email"
                 placeholder="m@example.com"
                 autoComplete="email"
+                disabled={isPending}
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -70,6 +78,7 @@ export function LoginForm({
                 {...field}
                 id={field.name}
                 autoComplete="current-password"
+                disabled={isPending}
                 aria-invalid={fieldState.invalid}
               />
               {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
@@ -77,16 +86,22 @@ export function LoginForm({
           )}
         />
 
+        {form.formState.errors.root && (
+          <FieldError errors={[form.formState.errors.root]} />
+        )}
+
         <Field>
-          <Button type="submit" className="w-full">
-            Login
+          <Button type="submit" className="w-full" disabled={isPending}>
+            {isSubmitting ? "Logging in..." : "Login"}
           </Button>
         </Field>
 
         <FieldSeparator>Or continue with</FieldSeparator>
 
         <Field>
-          <GoogleAuthButton onClick={onGoogleContinue} />
+          <GoogleAuthButton onClick={onGoogleContinue} disabled={isPending}>
+            {isGoogleLoading ? "Redirecting..." : "Continue with Google"}
+          </GoogleAuthButton>
           <FieldDescription className="text-center">
             Don&apos;t have an account?{" "}
             <Link href="/register" className="underline underline-offset-4">
