@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
+import { getSafeRedirectPath } from "@/features/auth/lib/redirect";
 import {
   type LoginFormValues,
   loginSchema,
@@ -15,6 +16,7 @@ import { authClient } from "@/lib/auth-client";
 
 async function startGoogleSignIn(
   errorPath: string,
+  redirectPath: string,
   setLoading: (loading: boolean) => void,
 ) {
   setLoading(true);
@@ -22,7 +24,7 @@ async function startGoogleSignIn(
     const origin = window.location.origin;
     const { error } = await authClient.signIn.social({
       provider: "google",
-      callbackURL: `${origin}/home`,
+      callbackURL: `${origin}${redirectPath}`,
       errorCallbackURL: `${origin}${errorPath}`,
     });
 
@@ -36,9 +38,10 @@ async function startGoogleSignIn(
   }
 }
 
-export function useLoginForm() {
+export function useLoginForm(redirectTo?: string) {
   const router = useRouter();
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const targetPath = getSafeRedirectPath(redirectTo) ?? "/home";
 
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -62,12 +65,16 @@ export function useLoginForm() {
     }
 
     toast.success("Signed in successfully.");
-    router.push("/home");
+    router.push(targetPath);
     router.refresh();
   }
 
   function onGoogleContinue() {
-    return startGoogleSignIn("/login", setIsGoogleLoading);
+    const errorPath =
+      targetPath === "/home"
+        ? "/login"
+        : `/login?redirect=${encodeURIComponent(targetPath)}`;
+    return startGoogleSignIn(errorPath, targetPath, setIsGoogleLoading);
   }
 
   return {
@@ -80,9 +87,10 @@ export function useLoginForm() {
   };
 }
 
-export function useRegisterForm() {
+export function useRegisterForm(redirectTo?: string) {
   const router = useRouter();
   const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+  const targetPath = getSafeRedirectPath(redirectTo) ?? "/home";
 
   const form = useForm<RegisterFormValues>({
     resolver: zodResolver(registerSchema),
@@ -109,12 +117,16 @@ export function useRegisterForm() {
     }
 
     toast.success("Account created successfully.");
-    router.push("/home");
+    router.push(targetPath);
     router.refresh();
   }
 
   function onGoogleContinue() {
-    return startGoogleSignIn("/register", setIsGoogleLoading);
+    const errorPath =
+      targetPath === "/home"
+        ? "/register"
+        : `/register?redirect=${encodeURIComponent(targetPath)}`;
+    return startGoogleSignIn(errorPath, targetPath, setIsGoogleLoading);
   }
 
   return {
