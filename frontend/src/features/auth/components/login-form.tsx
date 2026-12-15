@@ -16,12 +16,21 @@ import { Input } from "@/components/ui/input";
 import { GoogleAuthButton } from "@/features/auth/components/google-auth-button";
 import { PasswordInput } from "@/features/auth/components/password-input";
 import { useLoginForm } from "@/features/auth/hooks/use-auth-forms";
+import { getSafeRedirectPath } from "@/features/auth/lib/redirect";
 import { cn } from "@/lib/utils";
 
 export function LoginForm({
+  redirectTo,
   className,
   ...props
-}: React.ComponentProps<"form">) {
+}: React.ComponentProps<"form"> & {
+  redirectTo?: string;
+}) {
+  const safeRedirect = getSafeRedirectPath(redirectTo);
+  const registerHref = safeRedirect
+    ? `/register?redirect=${encodeURIComponent(safeRedirect)}`
+    : "/register";
+
   const {
     form,
     isPending,
@@ -29,7 +38,7 @@ export function LoginForm({
     isGoogleLoading,
     onSubmit,
     onGoogleContinue,
-  } = useLoginForm();
+  } = useLoginForm(safeRedirect ?? undefined);
 
   return (
     <form
@@ -104,7 +113,7 @@ export function LoginForm({
           </GoogleAuthButton>
           <FieldDescription className="text-center">
             Don&apos;t have an account?{" "}
-            <Link href="/register" className="underline underline-offset-4">
+            <Link href={registerHref} className="underline underline-offset-4">
               Sign up
             </Link>
           </FieldDescription>
