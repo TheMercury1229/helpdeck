@@ -1,0 +1,47 @@
+{
+  "skills": {
+    "fastapi": {
+      "commit": "fa942656050bc6f5db4b0191f8edb54cabc8a7af",
+      "computedHash": "c22b192682fb559a76c5b74d5eb491754d8d381707b7f6964111b910ffc0ea1b",
+      "skillPath": "fastapi/.agents/skills/fastapi/SKILL.md",
+      "source": "fastapi/fastapi",
+      "sourceType": "github"
+    },
+    "langchain": {
+      "commit": "61f5575c8b8b5958ea8347d93887aee7125a292b",
+      "computedHash": "906b60d50272eaf0b7237a9396b702446db4a595dd3dbac77a77c603d87de0ee",
+      "skillPath": "langchain/SKILL.md",
+      "source": "magnus919/agent-skills",
+      "sourceType": "github"
+    },
+    "langgraph": {
+      "commit": "61f5575c8b8b5958ea8347d93887aee7125a292b",
+      "computedHash": "9a8f6c346ef686a317e9529bccc536a6c93865fde65a241be2bfec6276d8e912",
+      "skillPath": "langgraph/SKILL.md",
+      "source": "magnus919/agent-skills",
+      "sourceType": "github"
+    },
+    "langgraph-error-handling": {
+      "commit": "0401f727e736b2fae82e0c4d6e7050c39a2c56a2",
+      "computedHash": "30152b0ffffd3664c6102bf2b32c0a32b084947100e9831c0d58feee389971fb",
+      "skillPath": "skills/langgraph-error-handling/SKILL.md",
+      "source": "soba-labs/langchain-agent-skills",
+      "sourceType": "github"
+    },
+    "langgraph-patterns": {
+      "commit": "5b356631376fe916a1861513cc1220742b036595",
+      "computedHash": "d76398cb0402fb87c3299050d1b1e3fb9d4faa4b2f36caec982515284487765a",
+      "skillPath": "skills/frameworks/langgraph-patterns/SKILL.md",
+      "source": "frankxai/skills",
+      "sourceType": "github"
+    },
+    "langgraph-state-management": {
+      "commit": "0401f727e736b2fae82e0c4d6e7050c39a2c56a2",
+      "computedHash": "5c3d5e5fd65ed1e96917037dcb7ecedc167031db099b639aa7932cdf5c3a5126",
+      "skillPath": "skills/langgraph-state-management/SKILL.md",
+      "source": "soba-labs/langchain-agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

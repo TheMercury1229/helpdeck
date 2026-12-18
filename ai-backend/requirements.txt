@@ -1,0 +1,17 @@
+langchain
+langchain-groq
+langgraph
+langchain-community
+langchain-core
+python-dotenv
+fastapi
+uvicorn
+langchain-google-genai
+pinecone>=11.0.0
+cryptography
+docx2txt
+httpx
+inngest
+langchain-text-splitters
+pydantic
+pypdf
